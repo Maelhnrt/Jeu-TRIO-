@@ -1,0 +1,463 @@
+* { box-sizing: border-box; }
+
+:root {
+    --bg-body: #dbdbbf;     
+    --text-color: #2c3e50;    
+    --zone-bg: rgba(0,0,0,0.05);
+    --border-color: rgba(0,0,0,0.1);
+    --stats-color: #7f8c8d;
+    --log-bg: rgba(255,255,255,0.8);
+    --log-border: #bdc3c7;
+    --ma-main-bg: rgba(0,0,0,0.05);
+}
+
+body.dark-mode {
+    --bg-body: #2c3e50;      
+    --text-color: white;
+    --zone-bg: rgba(0,0,0,0.2);
+    --border-color: rgba(255,255,255,0.1);
+    --stats-color: #bdc3c7;
+    --log-bg: rgba(0,0,0,0.5);
+    --log-border: rgba(255,255,255,0.1);
+    --ma-main-bg: rgba(255,255,255,0.1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background-color: var(--bg-body); 
+    color: var(--text-color);         
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#table-jeu {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px; 
+    grid-template-rows: 1fr 30vh; 
+    height: 100vh;
+    width: 100%;
+}
+
+.zone-laterale {
+    background: var(--zone-bg);       
+    border: 1px solid var(--border-color); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#zone-centre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color); 
+}
+
+#zone-moi {
+    grid-column: 1 / -1; 
+    background: var(--zone-bg);
+    border-top: 4px solid #f1c40f; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; 
+}
+
+.grille-centre {
+    display: grid; 
+    grid-template-columns: repeat(3, 70px); 
+    grid-template-rows: repeat(3, 100px);  
+    gap: 15px; 
+    justify-content: center;
+    align-content: center;
+    margin: 10px;
+}
+
+.carte, .caseCentre, .carte-dos {
+    width: 70px; 
+    height: 105px;
+    background-color: white; 
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #c0392b;
+    cursor: pointer;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+    flex-shrink: 0; 
+}
+
+.carte-dos {
+    background-image: url('images/dos-cartes.png');
+    background-size: cover;
+    background-position: center;
+    background-color: #3498db; 
+}
+
+.revelee-anim {
+    background: #f1c40f !important; 
+    transform: scale(1.2);
+    z-index: 100;
+    border: 3px solid white;
+    color: black;
+}
+
+.case-vide {
+    border: 2px dashed #777;
+    background: transparent;
+    box-shadow: none;
+}
+
+#mes-stats {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--stats-color);
+    font-weight: bold;
+}
+
+.interface-moi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px; 
+    width: 100%;
+    height: 100%;
+}
+
+#ma-main {
+    display: flex;
+    gap: 10px;
+    padding: 15px 25px;
+    background: var(--ma-main-bg); 
+    min-width: 300px;
+    height: 140px; 
+    align-items: center;
+    justify-content: center;
+}
+
+.joueur-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.nom-joueur {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.main-verticale {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 120px;
+    margin-bottom: 10px;
+}
+
+.main-verticale .carte-dos {
+    margin-bottom: -70px; 
+    transition: margin-bottom 0.2s;
+}
+
+.boutons-adversaire {
+    margin-top: 80px; 
+    display: flex;
+    gap: 5px;
+}
+
+.btn-gros {
+    padding: 15px 30px;
+    font-size: 18px; 
+    background: #27ae60;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px #1e8449;
+    white-space: nowrap; 
+}
+.btn-gros:hover { background: #2ecc71; transform: translateY(-2px); }
+.btn-gros:active { transform: translateY(2px); box-shadow: none; }
+
+.btn-adv {
+    font-size: 11px;
+    padding: 5px 10px;
+    margin: 2px;
+    background: #34495e;
+    color: white;
+    border: 1px solid #7f8c8d;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-adv:hover { background: #95a5a6; }
+
+#info-tour { 
+    font-size: 26px; 
+    margin-bottom: 15px; 
+    color: #f1c40f; 
+    font-weight: bold; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+#log-container {
+    width: 70%;
+    height: 70px;
+    overflow-y: auto;
+    background: var(--log-bg);
+    font-size: 13px;
+    margin-top: 15px;
+    padding: 5px;
+    text-align: center;
+    border-radius: 6px;
+    border: 1px solid var(--log-border); 
+    color: var(--text-color);
+}
+
+#overlay-demarrage {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+#overlay-demarrage h1 { font-size: 80px; color: #f1c40f; margin-bottom: 40px; }
+.btn-start { 
+    padding: 20px 60px; font-size: 28px; cursor: pointer; 
+    background: #e74c3c; color: white; border: none; 
+    border-radius: 50px; font-weight: bold;
+    box-shadow: 0 0 20px rgba(231, 76, 60, 0.6);
+}
+.btn-start:hover { background: #c0392b; transform: scale(1.05); }
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+.anim-sortie {
+    animation: fadeOut 0.8s forwards;
+}
+
+.scene-carte {
+    perspective: 600px;
+    width: 70px;
+    height: 105px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.objet-carte {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.objet-carte.retourne {
+    transform: rotateY(180deg);
+}
+
+.face-carte {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+}
+
+.face-avant {
+    background-image: url('images/dos-cartes.png');
+    background-size: cover;
+    background-position: center;
+    background-color: #3498db;
+}
+
+.face-arriere {
+    background-color: white;
+    color: #c0392b;
+    transform: rotateY(180deg);
+}
+.main-verticale .scene-carte {
+    margin-bottom: -70px;
+    transition: margin-bottom 0.2s;
+}
+
+.revelee-moi {
+    background: #f1c40f !important;
+    color: black !important;
+    transform: scale(1.1);
+    border: 3px solid #c0392b !important;
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.8);
+    z-index: 100;
+}
+
+.revelee-adv-simple {
+    background-image: none !important;
+    background-color: white !important;
+    color: #c0392b !important;
+    border: 3px solid #c0392b !important;
+    position: relative !important;
+    z-index: 2000 !important; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.5) !important;
+    transition: transform 0.3s ease;
+}
+
+/*Diversifier Mobile/TAblette */
+
+
+button, .carte, .scene-carte, .carte-dos, .btn-gros {
+    touch-action: manipulation; 
+}
+
+@media (max-width: 900px) {
+
+    #table-jeu {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        width: 100%;
+        overflow-y: hidden; 
+        background-color: var(--bg-body);
+    }
+
+    .zone-laterale {
+        order: 1; 
+        flex-direction: row; 
+        width: 100%;
+        height: auto;
+        padding: 5px;
+        border: none;
+        background: transparent;
+        justify-content: space-between;
+        align-items: flex-start;
+        z-index: 50;
+    }
+    
+    #zone-gauche, #zone-droite { border: none; }
+
+    #zone-centre {
+        order: 2;
+        flex-grow: 1; 
+        width: 100%;
+        border: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform: scale(0.85); 
+    }
+    
+    #info-tour { font-size: 20px; margin-top: -20px; }
+
+    #zone-moi {
+        order: 3;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        z-index: 1000; 
+        box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+        padding-bottom: 10px;
+    }
+
+    .interface-moi {
+        flex-direction: row;
+        gap: 5px;
+    }
+
+    .btn-gros {
+        padding: 8px 5px;
+        font-size: 12px;
+        width: 60px;
+        white-space: normal;
+        line-height: 1.1;
+    }
+
+    #ma-main {
+        flex-grow: 1;
+        height: 100px;
+        padding: 5px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        min-width: 0; 
+    }
+    
+    #ma-main .carte {
+        width: 50px;
+        height: 80px;
+        font-size: 20px;
+        flex-shrink: 0; 
+    }
+
+    .joueur-wrapper {
+        flex-direction: row; 
+        font-size: 12px;
+        width: 48%; 
+        background: rgba(255,255,255,0.1); 
+        border-radius: 8px;
+        padding: 2px;
+    }
+
+    .main-verticale {
+        flex-direction: row; 
+        min-height: auto;
+        height: 60px;
+        margin: 0 5px;
+        align-items: center;
+    }
+
+    .main-verticale .carte-dos {
+        margin-bottom: 0 !important;
+        margin-right: -45px; 
+        transform: scale(0.5); 
+        transform-origin: left center;
+    }
+    
+    .revelee-adv-simple {
+        margin-bottom: 0 !important;
+        transform: scale(0.6) !important; 
+        z-index: 2000 !important;
+        min-width: 70px; 
+    }
+
+    .boutons-adversaire {
+        margin-top: 0;
+        flex-direction: column; 
+    }
+    
+    .btn-adv { padding: 8px; font-size: 10px; }
+
+    #log-container {
+        position: absolute;
+        top: 60px;
+        width: 60%;
+        height: 40px;
+        opacity: 0.8;
+        font-size: 10px;
+        pointer-events: none; 
+        background: transparent;
+        border: none;
+    }
+    #log { text-shadow: 1px 1px 2px white; color: black; font-weight: bold; }
+}

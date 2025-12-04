@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TRIO Online</title>
+    <link rel="stylesheet" href="trio.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="table-jeu">
+        
+        <div id="zone-gauche" class="zone-laterale"></div>
+
+        <div id="zone-centre">
+            <div id="info-tour">En attente...</div>
+            <div id="centre" class="grille-centre"></div>
+            <div id="log-container">
+                <div id="log"></div>
+            </div>
+        </div>
+
+        <div id="zone-droite" class="zone-laterale"></div>
+
+        <div id="zone-moi">
+            <div id="mes-stats">Moi</div>
+            
+            <div class="interface-moi">
+                <div class="actions-moi">
+                    <button id="btn-mon-min" class="btn-gros">MON MIN</button>
+                </div>
+
+                <div id="ma-main"></div>
+
+                <div class="actions-moi">
+                    <button id="btn-mon-max" class="btn-gros">MON MAX</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="overlay-demarrage">
+        <h1>TRIO</h1>
+        <button id="btnDemarrer" class="btn-start">REJOINDRE LA PARTIE</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="trio.js"></script>
+</body>
+</html>
