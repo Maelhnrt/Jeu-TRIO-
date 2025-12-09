@@ -270,7 +270,7 @@ io.on('connection', function (socket) {
             return;
         }
 
-        // Cartre suivante différente (ECHEC)
+        // Cartre suivante différent (ECHEC)
         if (valeur !== rev.valeurCourante) {
             rev.cartes.push(carteInfo);
             for (let j of p.joueurs) {
