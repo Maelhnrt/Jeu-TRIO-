@@ -35,6 +35,7 @@ function creerPaquet() {
     return deck;
 }
 
+
 function melanger(tab) {
     for (let i = tab.length - 1; i > 0; i--) {
         const j = (Math.random() * (i + 1)) | 0;
@@ -168,6 +169,7 @@ io.on('connection', function (socket) {
         }
     });
 
+    //reveler cartes
     socket.on("reveler", function (data) {
         if (index == -1 || !parties[partie] || parties[partie].joueurs.length < NB_JOUEURS) {
             socket.emit("erreur", "Pas de partie en cours.");
@@ -270,7 +272,7 @@ io.on('connection', function (socket) {
             return;
         }
 
-        // Cartre suivante différente (ECHEC)
+        // Carte suivante différente (ECHEC)
         if (valeur !== rev.valeurCourante) {
             rev.cartes.push(carteInfo);
             for (let j of p.joueurs) {
