@@ -11,7 +11,7 @@
 </head>
 <body>
 
-    <div id="table-jeu">
+    <div id="table-jeu" class="hidden">
         
         <div id="zone-gauche" class="zone-laterale"></div>
 
@@ -46,6 +46,10 @@
     <div id="overlay-demarrage">
         <h1>TRIO</h1>
         <button id="btnDemarrer" class="btn-start">REJOINDRE LA PARTIE</button>
+    </div>
+    <div id="ecran-attente" class="hidden">
+        <div class="loader"></div>
+        <h2 id="msg-attente">En attente de joueurs...</h2>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>

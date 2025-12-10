@@ -183,12 +183,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     sock.on("en_attente", function (msg) {
         console.log("En attente: " + msg);
-        etat = 1;
-        majTour(); 
+        var ecran = document.getElementById("ecran-attente");
+        var txt = document.getElementById("msg-attente");
+        ecran.classList.remove("hidden"); 
+        txt.textContent = msg; 
     });
 
     sock.on("demarre", function (data) {
-        console.log("JEU DÉMARRE !");
+        console.log(" LE JEU DÉMARRE !");
+        
+        document.getElementById("ecran-attente").classList.add("hidden");
+        document.getElementById("table-jeu").classList.remove("hidden");
+
         myIndex = data.index;
         currentTurn = data.courant;
         etat = (myIndex === currentTurn ? 2 : 1);
@@ -196,12 +202,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     sock.on("etat", function (s) {
-        console.log("STATE REÇU : ", s);
+        console.log("ETAT REÇU");
+        
+        document.getElementById("ecran-attente").classList.add("hidden");
+        document.getElementById("table-jeu").classList.remove("hidden");
+
         state = s;
         currentTurn = s.courant;
         etat = (myIndex === currentTurn ? 2 : 1);
         majAffichage();
     });
+
 sock.on("revelation", function (d) {
         log("J" + d.joueur + " : <b>" + d.valeur + "</b>");
 
