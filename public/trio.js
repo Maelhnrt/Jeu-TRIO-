@@ -174,9 +174,16 @@ document.addEventListener("DOMContentLoaded", function () {
         sock.emit("reveler", { type: "main", cible: myIndex, choix: "max" });
     }
 
+    var notificationTimer = null;
+
     function log(html) {
-        var zone = document.getElementById("log");
-        zone.innerHTML = "<div>" + html + "</div>" + zone.innerHTML;
+        var zone = document.getElementById("notification-zone");
+        zone.innerHTML = html;
+        zone.classList.remove("hidden");
+        if (notificationTimer) clearTimeout(notificationTimer);
+        notificationTimer = setTimeout(function() {
+            zone.classList.add("hidden");
+        }, 2700);
     }
 
     // Sockets  

@@ -492,18 +492,32 @@ button, .carte, .scene-carte, .carte-dos, .btn-gros {
     
     .btn-adv { padding: 8px; font-size: 10px; }
 
-    #log-container {
-        position: absolute;
-        top: 60px;
-        width: 60%;
-        height: 40px;
-        opacity: 0.8;
-        font-size: 10px;
-        pointer-events: none; 
-        background: transparent;
-        border: none;
-    }
-    #log { text-shadow: 1px 1px 2px white; color: black; font-weight: bold; }
+
+    /*Les Notifs */
+#notification-zone {
+    position: absolute;
+    top: 15%; 
+    left: 50%;
+    transform: translateX(-50%);
+    
+    background: rgba(0, 0, 0, 0.7); 
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px; 
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    pointer-events: none;
+    z-index: 1000;
+    
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+#notification-zone.hidden {
+    opacity: 0;
+}
 
 
 /* ÉCRAN D'ATENTE  */
