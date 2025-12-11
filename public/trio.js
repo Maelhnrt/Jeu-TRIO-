@@ -6,6 +6,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var state = {}; 
     var sock = io.connect();
 
+    // Couleurs
+    function getCouleur(val) {
+        if (val <= 3) return "#9b59b6"; 
+        if (val <= 6) return "#27ae60"; 
+        if (val == 7) return "#f1c40f"; 
+        if (val <= 9) return "#e67e22"; 
+        return "#3498db";              
+    }
 
     function majTour() {
         var txt = document.getElementById("info-tour");
@@ -29,6 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
             div.className = "carte"; 
             div.textContent = val;
             div.dataset.index = idx; 
+            div.style.color = getCouleur(val);
+            div.style.borderColor = getCouleur(val);
             cont.appendChild(div);
         });
     }
@@ -63,6 +73,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (v !== "?") {
                     objet.classList.add("retourne");
                     faceArriere.textContent = v;
+                    faceArriere.style.color = getCouleur(v);
+                    faceArriere.style.borderColor = getCouleur(v)
                 }
 
                 objet.appendChild(faceAvant);
@@ -222,6 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 sock.on("revelation", function (d) {
         log("J" + d.joueur + " : <b>" + d.valeur + "</b>");
+        var couleur = getCouleur(d.valeur);
 
         if (d.source === "centre") {
             var scene = document.getElementById("centre-" + d.index);
@@ -230,6 +243,8 @@ sock.on("revelation", function (d) {
                 var arriere = scene.querySelector(".face-arriere");
                 if (objet && arriere) {
                     arriere.textContent = d.valeur;
+                    arriere.style.color = couleur;
+                    arriere.style.borderColor = couleur;
                     objet.classList.add("retourne");
                 }
             }
@@ -247,7 +262,9 @@ sock.on("revelation", function (d) {
                     
                     targetDiv.classList.add("revelee-adv-simple");
                     targetDiv.textContent = d.valeur;
-
+                    targetDiv.style.color = couleur;
+                    targetDiv.style.borderColor = couleur;
+                    targetDiv.style.backgroundColor = "white";
                    
                     var decalage = (d.index % 2 === 0) ? "50px" : "-50px";
                     targetDiv.style.transform = "scale(1.1) translateX(" + decalage + ")";
