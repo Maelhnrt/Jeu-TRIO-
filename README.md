@@ -23,3 +23,17 @@ Démarrez le serveur avec la commande :
 
 `node index.js`
 Ouvrez votre navigateur à l'adresse suivante : http://localhost:8080
+
+
+##   Diversifiers 
+
+Ce projet implémente les fonctionnalités de base ainsi que les **Diversifiers** suivants :
+
+*** "Vous voulez un whisky ?" (Mobile/Responsive) :**
+    Le jeu est entièrement jouable sur smartphone et tablette. L'interface s'adapte (passage de la grille au mode colonne, main fixée en bas d'écran, tactile optimisé).
+    
+*** "Ça va être tout noir" (Dark Mode) :**
+    Appuyez sur la touche **"D"** de votre clavier pour basculer entre le thème Clair et le thème Sombre.
+
+***"Boogie-woogie" (Animations) :**
+    Animations CSS pour le retournement des cartes (3D flip), l'apparition des éléments et les interactions (survol) et aussi l'écran d'attente.
