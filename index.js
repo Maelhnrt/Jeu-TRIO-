@@ -95,11 +95,13 @@ function envoyerEtat(partie) {
     }
 }
 
+
+
 function checkVictoire(joueur) {
     let trios = joueur.trios;
-    if (trios.length >= 3) return true;
-    if (trios.some(t => t[0] === 7)) return true;
-    return false;
+        if (trios.length >= 3) return true;
+        if (trios.some(t => t[0] === 7)) return true;
+        return false;
 }
 
 function resetRevelation(partie) {
@@ -119,6 +121,7 @@ io.on('connection', function (socket) {
     let index = -1;
     let partie = null;
 
+    //Gestion du matchmaking
     socket.on("demarrer", function (pseudo) {
         if (index != -1) {
             socket.emit("erreur", "Joueur déjà connecté à une partie.");
@@ -149,6 +152,11 @@ io.on('connection', function (socket) {
         };
 
         if (parties[partie].joueurs.length < NB_JOUEURS) {
+            let message = "En attente d'autres joueurs... (" + parties[partie].joueurs.length + "/" + NB_JOUEURS + ")";
+    
+             for (let j of parties[partie].joueurs) {
+             j.socket.emit("en_attente", message);
+    }
             socket.emit("en_attente", "En attente d'autres joueurs... (" + parties[partie].joueurs.length + "/" + NB_JOUEURS + ")");
         }
 

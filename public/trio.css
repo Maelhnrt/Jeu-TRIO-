@@ -1,4 +1,4 @@
-* { box-sizing: border-box; }
+* { box-sizing: border-box; }/*padding et bordure inclus dans la largeur*/
 
 :root {
     --bg-body: #dbdbbf;     
@@ -34,7 +34,7 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-#table-jeu {
+#table-jeu {/*diviser la page en  zone Gauche Centre droite */
     display: grid;
     grid-template-columns: 200px 1fr 200px; 
     grid-template-rows: 1fr 30vh; 
@@ -296,7 +296,7 @@ body {
 }
 
 .scene-carte {
-    perspective: 600px;
+    perspective: 600px;/*effet profondeur*/
     width: 70px;
     height: 105px;
     margin: 0;
@@ -381,8 +381,10 @@ button, .carte, .scene-carte, .carte-dos, .btn-gros {
         flex-direction: column;
         height: 100vh;
         width: 100%;
-        overflow-y: hidden; 
+        overflow-y: auto; 
+        padding-bottom: 180px;
         background-color: var(--bg-body);
+
     }
 
     .zone-laterale {
@@ -518,6 +520,7 @@ button, .carte, .scene-carte, .carte-dos, .btn-gros {
 #notification-zone.hidden {
     opacity: 0;
 }
+}
 
 
 /* ÉCRAN D'ATENTE  */
@@ -561,5 +564,4 @@ button, .carte, .scene-carte, .carte-dos, .btn-gros {
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
-}
 }
