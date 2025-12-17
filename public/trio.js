@@ -325,7 +325,7 @@ if (d.source !== "centre" && d.joueur !== null) {
     });
 
    sock.on("victoire", function (d) {
-    alert("🏆 VICTOIRE DE " + d.nomGagnant.toUpperCase() + " ! 🏆");
+    alert("VICTOIRE DE " + d.nomGagnant.toUpperCase() + ", BRAVO !!! ");
     location.reload();
 });
 
