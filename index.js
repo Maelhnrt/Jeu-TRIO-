@@ -358,6 +358,7 @@ io.on('connection', function (socket) {
                     for (let j of p.joueurs) {
                         j.socket.emit("victoire", {
                             gagnant: index,
+                            nomGagnant: p.joueurs[index].pseudo,
                             valeurTrio: rev.valeurCourante
                         });
                     }

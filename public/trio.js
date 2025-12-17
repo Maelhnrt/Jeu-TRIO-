@@ -260,18 +260,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 sock.on("revelation", function (d) {
-    var nomAffiche = "J" + d.joueur; 
+    var nomAffiche = "Centre";
 
-    if (state.joueurs) {
-        var joueurTrouve = state.joueurs.find(function(j) { 
-            return j.index === d.joueur; 
-        });
+if (d.source !== "centre" && d.joueur !== null) {
+        nomAffiche = "J" + d.joueur; 
         
-        if (joueurTrouve) {
-            nomAffiche = joueurTrouve.pseudo;
+        if (state.joueurs) {
+            var joueurTrouve = state.joueurs.find(function(j) { 
+                return j.index === d.joueur; 
+            });
+            if (joueurTrouve) {
+                nomAffiche = joueurTrouve.pseudo;
+            }
         }
     }
-
     log(nomAffiche + " : <b>" + d.valeur + "</b>");
         var couleur = getCouleur(d.valeur);
 
@@ -322,10 +324,11 @@ sock.on("revelation", function (d) {
         log("<span style='color:#2ecc71'>TRIO ! (" + d.valeur + ")</span>");
     });
 
-    sock.on("victoire", function (d) {
-        alert("VICTOIRE JOUEUR " + d.gagnant);
-        location.reload();
-    });
+   sock.on("victoire", function (d) {
+    alert("🏆 VICTOIRE DE " + d.nomGagnant.toUpperCase() + " ! 🏆");
+    location.reload();
+});
+
 
     sock.on("deconnexion", function(msg) { 
         alert(msg); 
