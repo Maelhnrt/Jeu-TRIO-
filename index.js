@@ -74,10 +74,11 @@ function envoyerEtat(partie) {
 
         let centreVue = p.centre.map(c => (c === null ? null : "?"));
         let autres = [];
-        for (let k = 0; k < p.joueurs.length; k++) {
+       for (let k = 0; k < p.joueurs.length; k++) {
             if (!p.joueurs[k]) continue;
             autres.push({
                 index: k,
+                pseudo: p.joueurs[k].pseudo, 
                 mainSize: p.joueurs[k].main.length,
                 trios: p.joueurs[k].trios.length
             });
@@ -127,6 +128,8 @@ io.on('connection', function (socket) {
             socket.emit("erreur", "Joueur déjà connecté à une partie.");
             return;
         }
+        let pseudoFinal = (pseudo || "Joueur " + index).trim();
+        if (pseudoFinal.length > 12) pseudoFinal = pseudoFinal.substring(0, 12);
 
         if (parties[compteur] && parties[compteur].joueurs.length < NB_JOUEURS) {
             partie = compteur;

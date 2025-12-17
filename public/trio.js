@@ -18,7 +18,18 @@ document.addEventListener("DOMContentLoaded", function () {
     function majTour() {
         var txt = document.getElementById("info-tour");
         if (etat === 0) txt.textContent = "En attente de 3 joueurs..."; 
-        else if (etat === 1) txt.textContent = "Tour du Joueur " + currentTurn;
+        else if (etat === 1) {
+            
+            var nomJoueur = "Joueur " + currentTurn;
+            
+            if (state.joueurs) {
+                var j = state.joueurs.find(function(p) { return p.index === currentTurn; });
+                if (j) {
+                    nomJoueur = j.pseudo;
+                }
+            }
+            txt.textContent = "Tour de " + nomJoueur;
+        }
         else if (etat === 2) txt.textContent = "C'EST À TOI !";
         else if (etat === 3) txt.textContent = "Partie Terminée";
     }
@@ -98,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         state.joueurs.forEach(function (info) {
             if (info.index === myIndex) {
-                document.getElementById("mes-stats").textContent = "MOI - Trios : " + info.trios;
+                document.getElementById("mes-stats").textContent = info.pseudo + " (MOI) - Trios : " + info.trios;
                 return;
             }
 
@@ -108,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
             var nom = document.createElement("div");
             nom.className = "nom-joueur";
             if (info.index === currentTurn) nom.style.color = "#f1c40f";
-            nom.innerHTML = "J" + info.index + "<br>Trios: " + info.trios;
+            nom.innerHTML = info.pseudo + "<br>Trios: " + info.trios;
             wrapper.appendChild(nom);
 
             var handDiv = document.createElement("div");
@@ -159,7 +170,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     function demarrer() {
-        sock.emit("demarrer", "joueur");
+        var input = document.getElementById("inputPseudo");
+        var errorDiv = document.getElementById("error-msg");
+        var pseudo = input.value.trim();
+
+        if (pseudo.length < 3) {
+            errorDiv.textContent = "Le pseudo doit faire au moins 3 caractères.";
+            errorDiv.classList.remove("hidden");
+            return;
+        }
+        if (pseudo.length > 12) {
+            errorDiv.textContent = "Le pseudo est trop long (max 12).";
+            errorDiv.classList.remove("hidden");
+            return;
+        }
+
+        errorDiv.classList.add("hidden");
+        sock.emit("demarrer", pseudo);
         document.getElementById("overlay-demarrage").classList.add("anim-sortie");
     }
 
@@ -233,7 +260,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 sock.on("revelation", function (d) {
-        log("J" + d.joueur + " : <b>" + d.valeur + "</b>");
+    var nomAffiche = "J" + d.joueur; 
+
+    if (state.joueurs) {
+        var joueurTrouve = state.joueurs.find(function(j) { 
+            return j.index === d.joueur; 
+        });
+        
+        if (joueurTrouve) {
+            nomAffiche = joueurTrouve.pseudo;
+        }
+    }
+
+    log(nomAffiche + " : <b>" + d.valeur + "</b>");
         var couleur = getCouleur(d.valeur);
 
         if (d.source === "centre") {

@@ -565,3 +565,25 @@ button, .carte, .scene-carte, .carte-dos, .btn-gros {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
+/* Style du champ Psuedo */
+#inputPseudo {
+    padding: 15px;
+    font-size: 20px;
+    border-radius: 10px;
+    border: 3px solid #bdc3c7;
+    margin-bottom: 20px;
+    width: 250px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    color: #2c3e50;
+    font-weight: bold;
+    outline: none;
+    transition: all 0.3s;
+}
+
+#inputPseudo:focus {
+    border-color: #f1c40f;
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.5);
+    transform: scale(1.05);
+}
